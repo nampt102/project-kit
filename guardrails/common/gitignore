@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.local.*
+secrets/
+*.pfx
+*.pem
+*.key
+node_modules/
+bin/
+obj/

@@ -10,15 +10,16 @@ Nguồn sự thật nằm trong file markdown của repo, không nằm trong mem
 4. Nếu việc sắp làm mâu thuẫn với một quyết định trong `openspec/decisions/`, dừng và hỏi.
 
 ## Khi làm việc
-- Thay đổi hành vi, kiến trúc, schema, API: tạo **change proposal** bằng OpenSpec (`/opsx:propose` hoặc tương đương của tool), **chờ duyệt** rồi mới code.
+- Thay đổi hành vi, kiến trúc, schema, API: tạo **change proposal** bằng OpenSpec (skill `openspec-propose`), **chờ duyệt** rồi mới code.
 - Sửa lỗi nhỏ, chính tả, cấu hình, test cho hành vi đã có: làm trực tiếp, không cần proposal.
 - Không đoán hành vi của hệ thống hay thư viện: đọc code, ghi rõ chỗ "chưa xác nhận".
 - Có quyết định mới (chọn công nghệ, đổi hướng, chấp nhận đánh đổi): ghi 1 file trong `openspec/decisions/`.
+- Nếu có `scripts/verify.mjs`: chạy `node scripts/verify.mjs`, chỉ báo "xong" khi exit 0.
 
 ## Kết thúc mỗi bước hoặc phiên (bắt buộc)
 1. Cập nhật `openspec/status.md` (trạng thái bước, việc bị chặn, bước tiếp theo, mục "Gần đây").
 2. Cập nhật `openspec/kb/` nếu kiến thức đã đổi (kiến trúc, data model, thuật ngữ...); không để KB lệch với code.
-3. Tick `tasks.md` của change đang làm; khi xong và đã deploy, hỏi người dùng rồi mới `/opsx:archive`.
+3. Tick `tasks.md` của change đang làm; khi xong và đã deploy, hỏi người dùng rồi mới dùng skill `openspec-archive-change`.
 4. Thêm ADR vào `openspec/decisions/` nếu có quyết định mới.
 - Claude Code: dùng skill `project-sync` để làm các bước trên. Tool khác: làm theo đúng danh sách này.
 
