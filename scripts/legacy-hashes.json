@@ -1,0 +1,78 @@
+{
+  ".agents/skills/project-sync/SKILL.md": [
+    "6fe3ac753fd795d3d33b150e669239ea2c2db231f273faba074bd4ce366e5236"
+  ],
+  ".claude/agents/coder.md": [
+    "98b9778dd933ba92648b188c5439808709198357b693ab2c9e84e95555e6beae",
+    "8f64624572fc75b8cb7598e6a0b228b437447a49c3dfb9ef1642ee156eabe5cf"
+  ],
+  ".claude/agents/fe-coder.md": [
+    "1c514a41b74c94d83994b7767e9d711a1be532807baa4732d79f79027ecdc835",
+    "8f789dadfbe6988bb2ff390fb03d48ad807f5eff88662ae81860e123cc4e3d76"
+  ],
+  ".claude/agents/reviewer.md": [
+    "02b919a776e5d3961425ac4769e5598caf5d50b41e45c98c96b3ef28610701aa",
+    "e3d8e594f87581a4875ce6f5cf4b12e0b9bc86bb5630b0a6072af2f022064a0f"
+  ],
+  ".claude/agents/tester.md": [
+    "b7a462b515662f9263031a71f43b5b4877ca21418c63954efa07769a1c6670ca",
+    "e6ac399db8b7addf04e34190357edf643b7a1ad14ec95c08cf078652d14037ab"
+  ],
+  ".claude/hooks/guard-approvals.mjs": [
+    "b026c736a0042ed669b5d7b6545356615d2999bd7f881d209d251592d18bda91"
+  ],
+  ".claude/hooks/guard-git.mjs": [
+    "135856fc5b92ab90bd2729ad0bd778bbdf85947ab8057ccbb24dd7da85873aba"
+  ],
+  ".claude/hooks/guard-secrets.mjs": [
+    "59e3ca9e2c064d10bfef238b899c9664f882ac3568d8f865ee79fb3840a65fe9"
+  ],
+  ".claude/hooks/hook-lib.mjs": [
+    "ac775a021cdfb65b158d8a72bfb768502516f17bfa5709f2b52439954b2c5802"
+  ],
+  ".claude/hooks/status-reminder.mjs": [
+    "6981ba385a9dc2b87aa39d991cef27001253b97a1203080e2142ae0efdb5612c"
+  ],
+  ".claude/rules/guardrails.md": [
+    "bbd984582d74b61527e791b65ceabda24d0cb374ab8fbbf0142abd65b4b933b2",
+    "e14f929521f250ba39c60f1e75e96e0d49018d543123b9f8c10a3de46f931e8d"
+  ],
+  ".claude/skills/project-sync/SKILL.md": [
+    "6fe3ac753fd795d3d33b150e669239ea2c2db231f273faba074bd4ce366e5236"
+  ],
+  ".claude/skills/work-ticket/SKILL.md": [
+    "2de4460dda1167250090bbc1bd4b091124f543bef58125f8ef6bee7c317ea4b0",
+    "940329609fdc16063216e34e5dfc3d0b9a7401098672772d91c92b36859717a3"
+  ],
+  ".mcp.example.json": [
+    "a4313f40c652cd8f4298476f916667c37106b100e9d5af4a33611dae00099137"
+  ],
+  "AGENTS.md": [
+    "1f0af9949b420d681a7f788d9825d6f3f4397af41f68b7598270d50624babe75",
+    "c4579e94de36fcb0a31185d51649565997e0e72f55158fcb85eef44e917be1bc",
+    "0c9e861b4d8f26e77da450f6544da90ac3aad5fb340d44164fdf5ca546896700",
+    "ffadbc21f89fc7551deb17a1ce3d88b5db662b17ffeba99916a16fe04b5240ad"
+  ],
+  "CLAUDE.md": [
+    "f755551a45951280946f04c4fa9237e3856261a237430cdbd4905e547f7cfc17",
+    "21c500819d243460bbdcd496c9bc9d8e030f6dd073a6a9ac9ee07c39aa9c5c5d"
+  ],
+  "openspec/decisions/0000-template.md": [
+    "ffc5413cf42a8f97f53eccb57a96542707ae28817e66d8b3d293852b9af77972",
+    "29f56e1d395f609aa93d6dc41c9b7eeb770c3434e7d9030bc3ba1fd9b5553f0f"
+  ],
+  "openspec/decisions/README.md": [
+    "7191973bb472325b8a6c78f5233735fe38a3943d8842a7237712fe833606fd16",
+    "0e65258c532b2520586d91de15929193628ee031e75a8a6f964c61e308658d8b"
+  ],
+  "openspec/kb/README.md": [
+    "6ea3125722104ea31c516caa3338aab46b05272aceed078c9ad104a20410ae52",
+    "903d6f63e78e447ae53757c5d66a9ae43792057fa7368ece1e421d1e7b3efab6"
+  ],
+  "scripts/test-hooks.mjs": [
+    "2000175ad9d0f51e6f0730bed03280f70d8a14cf2db8c76140bcbfd8680dd84f"
+  ],
+  "scripts/verify.mjs": [
+    "af0d79ae3b1d5d64d79d86422433584ab2b3d6dbec6e6cfe6168636492b1684b"
+  ]
+}

@@ -3,6 +3,7 @@
 @AGENTS.md
 
 ## Claude Code specifics
-- At session start: read `openspec/status.md`, then follow `AGENTS.md`.
-- At the end of a step/session: run the `project-sync` skill (or `/project-sync`) to update progress, KB and ADRs.
-- Multi-step work: use Claude's task list within a session; durable state always goes in `openspec/status.md`.
+- **Tests:** once the code is written, have the `tester` agent write tests from the spec scenarios.
+- **Run the real app:** for a change people can see, open the app with `/run` and check it with `/verify`. If the project has no recipe for that yet, create one once with `/run-skill-generator`. The `/verify` command does not replace `scripts/verify.mjs`.
+- **Review before opening a PR:** the `reviewer` agent answers "is every spec scenario covered"; `/code-review` looks for bugs in the code. Two separate jobs; do not merge their results.
+- Claude's task list is for one session only; durable state goes in the repo.

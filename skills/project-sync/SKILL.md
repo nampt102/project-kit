@@ -1,27 +1,23 @@
 ---
 name: project-sync
-description: Keep project progress, knowledge base and decision log in sync with the code. Use at the end of a step or session ("sync", "update progress", "cập nhật tiến độ", "kết thúc phiên"), when a decision was made, or to check whether openspec/kb has drifted from the code. Also use at session start to load status.
+description: Keep project progress, knowledge base and decision log in sync with the code. Use at session start to load status, at the end of a step or session ("sync", "update progress", "cập nhật tiến độ", "kết thúc phiên"), or to check whether openspec/kb has drifted from the code.
 ---
 
-Project memory lives in the repo: `openspec/status.md`, `openspec/kb/`, `openspec/decisions/`, OpenSpec changes. Write in the project's language (see `openspec/config.yaml` context). Read before writing; never invent facts.
+Project memory lives in the repo: `openspec/status.md`, `openspec/kb/`, `openspec/decisions/`, OpenSpec changes. Write in the project's language (see `openspec/config.yaml`). Read before writing; never invent facts. Say what changed and why, not the story of the session.
 
-## Mode 1: start (load context)
-1. Read `openspec/status.md`, `openspec/config.yaml`, and `openspec/decisions/` titles.
-2. Run `openspec list` for open changes; read the relevant `proposal.md` and `tasks.md`.
-3. Report in 5 lines or fewer: phase, step in progress, blockers, next step.
+## Start: load context
+Read `openspec/status.md`, `openspec/config.yaml` and the titles in `openspec/decisions/`. Run `openspec list`; read the relevant `proposal.md` and `tasks.md`. Report in 5 lines or fewer: phase, work in progress, blockers, next step.
 
-## Mode 2: end (sync after work)
-1. Gather what changed: `git status`, `git diff --stat`, `git log` since the "Last updated" date in `status.md` (if not a git repo, ask the user what changed).
-2. `openspec/status.md`: set the date; update "In progress", "Next steps", "Blocked", the progress table (status, change/PR), "Open risks"; prepend one line to "Recent" and trim it to ~10 lines.
-3. Active OpenSpec change: tick finished items in `tasks.md` only if the work is truly done and verified. If a change is complete and deployed, ask the user before archiving; never archive on your own.
-4. KB: for each code area touched, find the matching `openspec/kb/` file. If the facts changed, update it (cite file paths; mark unknowns "(unverified)"). If no KB file exists and the knowledge is durable, create one. Keep files under ~300 lines.
-5. Decisions: if a choice was made this session (technology, direction, accepted trade-off), copy `decisions/0000-template.md` to the next number and fill it. Do not edit old decisions; supersede them.
-6. Show the user a short summary of every file changed. Do not commit unless asked.
+## End: sync after work
+1. **Gather:** `git status`, `git diff --stat`, `git log` since the date in `status.md`.
+2. **Tasks:** tick items in `tasks.md` only if they are done and `node scripts/verify.mjs` passes. Never archive a change without asking.
+3. **Status:** set the date; edit only the line of the change you worked on, plus next steps, blockers and risks that changed. Keep it to one page. If it is still the empty template, fill in what you can verify and ask for the rest.
+4. **KB:** for each area touched, correct the matching `openspec/kb/` file if its facts changed; cite file paths, mark unknowns "(unverified)". Create a file only for lasting knowledge.
+5. **Decisions:** only a choice that is hard to reverse gets a file, copied from `decisions/0000-template.md`. Never edit an old one; supersede it.
+6. **Repeated mistakes:** did you make a mistake that a person, a test or a review had to correct? Look in `openspec/kb/mistakes.md`.
+   - First time: add one line (date, mistake, where).
+   - Second time: propose an automatic check, at the earliest place that can catch it: type or compiler setting, lint rule, test, then a step in `verify.config.json`. Prove it catches the old mistake. After the user agrees and it is in, delete the line. Do not add a written rule instead.
+7. Show a short summary of the files changed. Do not commit unless asked.
 
-## Mode 3: check (drift report, writes nothing)
-Compare `openspec/kb/*` and `status.md` against the code (paths, commands, table and API names the docs cite). Report: stale statements (doc says X, code says Y, with paths), code areas with no KB coverage, decisions contradicted by code, progress-table rows whose status disagrees with `tasks.md`. Propose fixes; apply only if the user agrees.
-
-## Rules
-- The repo is the single source of truth; do not store progress in tool-private memory only.
-- If `status.md` is still the unfilled template, fill it from what you can verify, and ask for the rest.
-- Keep entries short and specific: what changed and why, not a narration of the session.
+## Check: find drift, write nothing
+Compare `openspec/kb/*` and `status.md` with the code: paths, commands, tables, APIs. Report statements that are no longer true (doc says X, code says Y, where), areas with no KB, and decisions the code contradicts. Apply fixes only if the user agrees.

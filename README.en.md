@@ -1,53 +1,65 @@
 # project-kit
 
-A shared starter for new projects where **progress, knowledge base, decisions and memory live in the repo**, usable with any AI tool. Built on [OpenSpec](https://github.com/Fission-AI/OpenSpec) (tried with 1.14.3, 2.0.0 and 2.4.2) plus a thin layer. Tiếng Việt: [README.md](README.md).
+A shared frame for working with AI in a repo: **progress, knowledge and decisions live in the repo**, and "done" needs evidence. Built on [OpenSpec](https://github.com/Fission-AI/OpenSpec); the kit only adds a thin layer. Tiếng Việt: [README.md](README.md). Changes between versions: [CHANGELOG.md](CHANGELOG.md) (Vietnamese).
 
-## What's inside
-| Part | Role |
+## One thing per stage
+| Stage | What to use |
 |---|---|
-| `AGENTS.md` | Session start/end protocol for every tool (Claude, Codex, Cursor, Copilot...) |
-| `CLAUDE.md` | Imports `AGENTS.md`, adds Claude-specific notes |
-| `openspec/status.md` | **Read first**: phase, step in progress, blockers, next steps, progress table |
-| `openspec/decisions/` | Decision log (ADR), one file per decision |
-| `openspec/kb/` | Knowledge base: architecture, data model, glossary... (grow it as needed, each file < ~300 lines) |
-| `openspec/specs/`, `changes/` | Behavior specs and change proposals (OpenSpec); `changes/archive/` replaces a CHANGELOG |
-| `.claude/skills/project-sync`, `.agents/skills/project-sync` | Skill: load context at start, sync progress/KB/ADR at end, check KB drift against code |
+| Start a session | `AGENTS.md` (one page) and `openspec/status.md` |
+| Clarify the request | OpenSpec `explore`, `propose`; wait for approval before coding |
+| Code | Follow the approved change, smallest diff |
+| Test | Agent `tester`: expected results come from the spec, only the part being changed |
+| Fix a bug | Skill `fix-bug`: reproduce first, then fix |
+| The "done" gate | `scripts/verify.mjs`, plus a Stop hook that speaks up when code changed and verify is not green |
+| Run the real app | `/run`, `/verify`, `/run-skill-generator`, built into Claude Code |
+| Review | Agent `reviewer`: is every spec scenario covered. Built-in `/code-review`: bugs in the code |
+| Open a PR | PR template: what ran, what was not checked, how to roll back |
+| Dangerous commands | `guard.mjs`: blocks, or asks a person |
+| End a session | Skill `project-sync`: progress, KB, ADR; a mistake made twice becomes an automatic check |
+| Upgrade the kit | `scripts/update-project.mjs` |
 
-## Use on a new project
-Requires Node ≥ 22.20 (needed by OpenSpec 2.1+ from npm) and `npm i -g @fission-ai/openspec`.
+## Install into a project
+Needs Node ≥ 22.20, Git, `npm i -g @fission-ai/openspec@2.4.2`, and Claude Code 2.1.295 or later, so that a broken guard blocks instead of letting commands through.
 ```bash
 node D:\WORKING\SOURCECODE\project-kit\scripts\init-project.mjs <project-dir> --lang en
 ```
-- `--lang vi` (default: Vietnamese with English technical terms) or `--lang en` (all English).
-- `--tools` (default `claude,codex,cursor,agents`): tool list passed to `openspec init`.
-- `--with-guardrails`: adds a control layer for Claude Code (see below). Rerun the script on a project that already has the kit to add it later.
-- The script **never overwrites** existing files (e.g. a project's own `AGENTS.md`); skipped files are listed so you can merge by hand.
+- `--lang vi` (default) or `en`. `--tools` is the tool list for `openspec init`, default `claude,codex,cursor,agents`.
+- Existing project files are **never overwritten**; the kit's version is placed next to them as `.kit-new` for you to merge. `.claude/settings.json` is merged automatically; an existing `.gitignore` is left as is.
 
-Then fill in `openspec/status.md` and the `context` in `openspec/config.yaml` (stack, conventions), and work per `AGENTS.md`.
+Then, in the project:
+1. Fill `openspec/status.md` and the `context` part of `openspec/config.yaml`.
+2. Review the steps in `scripts/verify.config.json` (found from `.sln` and `package.json`).
+3. Run `node scripts/check-hooks.mjs`, then `node scripts/verify.mjs`.
+4. Commit `.claude/`, `.agents/` and `.project-kit.json`, then open Claude Code at the project root.
 
-## Control layer (`--with-guardrails`, optional)
-Recommended for projects with several people, a database or a production environment. Small projects do fine without it.
+## Upgrade a project
+```bash
+node scripts/update-project.mjs <project-dir>            # shows changes, writes nothing
+node scripts/update-project.mjs <project-dir> --apply    # writes
+```
+Untouched files are replaced; files the project edited stay, with the new version next to them as `<file>.kit-new`. Works from v1 and v2.
 
-| Part | Role |
-|---|---|
-| `.claude/hooks/`, `.claude/settings.json` | Block force push, commits on `main`, reading/writing secrets; ask a person before SQL, IIS or recursive deletes; remind to update `status.md` |
-| `scripts/verify.mjs`, `verify.config.json` | Build/test gate. The script detects `.sln` and `package.json`; review the steps. Old .NET Framework projects may need `msbuild` |
-| `.claude/agents/` | `coder`, `fe-coder`, `tester`, `reviewer` |
-| `/work-ticket <id>` | One ticket end to end: request → proposal → approval → code → test → review → sync |
-| `.claude/rules/guardrails.md` | Short rules Claude loads every session |
-| `.mcp.example.json` | MCP sample for Jira and SQL Server. Keep what you need and rename to `.mcp.json`. Point SQL at dev/test only, read-only ([guide](https://learn.microsoft.com/sql/mcp)) |
+## The verify gate
+| Result | Exit | Meaning |
+|---|---|---|
+| `PASS (12 tests ran)` | 0 | Every step is green |
+| `PASS (NO TESTS RAN…)` | 0 | It builds; the business logic is **not** proven |
+| `FAIL` | 1 | A step is red |
+| `NOT CONFIGURED` | 2 | No steps yet |
+| `CANNOT CHECK` | 3 | A tool or package is missing on this machine |
 
-After install: `node scripts/test-hooks.mjs`, then `node scripts/verify.mjs`, then open Claude Code at the project root.
-Hooks run only in Claude Code and only block the patterns written in them; you still need branch protection and human review.
+- A step is `{ "name", "run", "cwd", "minTests" }`. Once there is a test project, set `minTests: 1` so that a run without tests is red.
+- A red step the team accepts for now goes in `knownRed`. Only people edit that list.
+- Old .NET Framework projects may need `msbuild` instead of `dotnet build`.
+- No tests yet: start with the build. Do not back-fill old code; `tester` creates the first test project at the first bug fix or new logic.
 
-## Workflow
-1. Session start: the tool reads `openspec/status.md` (Claude: `project-sync` start mode).
-2. Larger changes: `openspec-propose` skill → approval → `openspec-apply-change`.
-3. End of step/session: update `status.md`, KB, ADRs (Claude: `project-sync` end mode). When done and deployed, `openspec-archive-change`.
-4. Periodically: `project-sync` check mode to catch KB drift.
+## Limits
+- Hooks run only in Claude Code and only know the command patterns written in them. You still need branch protection and human review.
+- The Stop hook reminds, it does not force: Claude can still stop after saying plainly that the code is not verified.
+- In bypass permissions mode nobody is asked, so work that needs a question is blocked.
+- OpenSpec sends anonymous telemetry by default. Turn it off: `openspec config set telemetry.enabled false`.
 
-## Notes
-- OpenSpec sends anonymous telemetry by default. Disable: `openspec config set telemetry.enabled false`.
-- OpenSpec 1.x no longer has the 0.x `project.md`/`AGENTS.md`; project context lives in `openspec/config.yaml`. Projects on 0.x must run `openspec init` to upgrade (see OpenSpec docs).
-- No tool is forced to follow the protocol; `AGENTS.md` and the skill are instructions. `--with-guardrails` adds a hook that reminds (does not force) updating `status.md`; to enforce it, add a CI check.
-- OpenSpec 2.x creates symlinks for skills, and since 2.1 installs them in your home folder by default. The script installs them in the repo and replaces symlinks with copies, so Windows clones work. Commit both `.claude/` and `.agents/`.
+## Change the kit
+`node scripts/test-kit.mjs` tries installs and upgrades in temporary folders. When kit content changes, raise `version` in `package.json` and add to the CHANGELOG.
+
+Ideas distilled and rewritten from [OpenSpec](https://github.com/Fission-AI/OpenSpec), [mattpocock/skills](https://github.com/mattpocock/skills) and [pstack-claude](https://github.com/michael-denyer/pstack-claude).

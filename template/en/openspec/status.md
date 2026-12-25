@@ -1,6 +1,6 @@
 # Project status
 
-> Read this first in every session. Update at the end of every step/session. Keep under ~150 lines; detailed history lives in `changes/archive/` and git log.
+> Read this first in every session. Overview only, one page at most. Details of each piece of work live in the change's `tasks.md`; history lives in git log and `changes/archive/`.
 
 **Last updated:** YYYY-MM-DD
 
@@ -8,25 +8,14 @@
 <phase name and one-line goal>
 
 ## In progress
-<step, related OpenSpec change (if any), who/which tool is working, how far along>
+<!-- One line per change; edit only the line of the change you work on. -->
+- <change or PR> · <who> · <how far along>
 
 ## Next steps
 1. <next task, specific enough for another person/tool to pick up>
 
-## Blocked / awaiting decision
-- <item> — waiting on <who/what>
-
-## Progress table
-
-| # | Step | Status | Change / PR | Notes |
-|---|---|---|---|---|
-| 1 | <step> | todo / doing / done / blocked | | |
-
-## Key decisions (links to `decisions/`)
-- <0001-...> — <one line>
+## Blocked, awaiting a decision
+- <item> · waiting on <who/what>
 
 ## Open risks
-- <risk> — <mitigation>
-
-## Recent (max ~10 lines, newest first)
-- YYYY-MM-DD: <what was done and why>
+- <risk> · <mitigation>

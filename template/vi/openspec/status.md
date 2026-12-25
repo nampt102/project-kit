@@ -1,32 +1,21 @@
 # Trạng thái dự án
 
-> Đọc file này đầu tiên mỗi phiên. Cập nhật cuối mỗi bước/phiên. Giữ dưới ~150 dòng; lịch sử chi tiết nằm ở `changes/archive/` và git log.
+> Đọc file này đầu tiên mỗi phiên. Chỉ giữ tổng quan, tối đa một trang. Chi tiết từng việc nằm trong `tasks.md` của change; lịch sử nằm ở git log và `changes/archive/`.
 
 **Cập nhật lần cuối:** YYYY-MM-DD
 
 ## Phase hiện tại
 <tên phase và mục tiêu một câu>
 
-## Bước đang làm
-<bước, change OpenSpec liên quan (nếu có), ai/tool đang làm, đã xong đến đâu>
+## Đang làm
+<!-- Mỗi change một dòng; ai làm change nào thì chỉ sửa dòng đó. -->
+- <change hoặc PR> · <người làm> · <đã tới đâu>
 
 ## Bước tiếp theo
 1. <việc tiếp theo, đủ cụ thể để người/tool khác làm được>
 
-## Việc bị chặn / chờ quyết định
-- <việc> — chờ <ai/điều gì>
-
-## Bảng tiến độ
-
-| # | Bước | Trạng thái | Change / PR | Ghi chú |
-|---|---|---|---|---|
-| 1 | <bước> | todo / doing / done / blocked | | |
-
-## Quyết định chính (link tới `decisions/`)
-- <0001-...> — <một dòng>
+## Đang bị chặn, chờ quyết định
+- <việc> · chờ <ai/điều gì>
 
 ## Rủi ro mở
-- <rủi ro> — <cách giảm>
-
-## Gần đây (tối đa ~10 dòng, mới nhất trên cùng)
-- YYYY-MM-DD: <đã làm gì, vì sao>
+- <rủi ro> · <cách giảm>
